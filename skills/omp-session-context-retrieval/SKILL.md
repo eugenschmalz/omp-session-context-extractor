@@ -1,6 +1,6 @@
 ---
 name: omp-session-context-retrieval
-description: Retrieve bounded context from an OMP or classic Pi session when asked to inspect or resume prior work, including alternate branches.
+description: "Use when asked to inspect, resume, or extract bounded user/assistant context from a local OMP or classic Pi JSONL session by UUID, especially when needing metadata-only privacy checks, non-active branch discovery, snapcompact active-context, keyword search, or classic Pi session lookup beyond built-in session://. Not for modifying sessions or drafting worker prompts (cross-session-prompt-engineer)."
 ---
 
 # Session context retrieval
@@ -20,7 +20,7 @@ Use this read-only local tool only for sessions the user authorizes. From the re
 1. Start with `--metadata-only` and check provenance and relevance before revealing transcript content.
 2. Use `--list-branches` to discover terminal leaves. Do not merge sibling branches.
 3. Select a relevant leaf with `--branch LEAF_ID --scope recent`; start with the smallest necessary output.
-4. Escalate only if needed: use `--query` and `--context-turns`, `--scope active-context` for compaction context, or `--scope full-branch` for a justified full history. Respect output limits and report truncation or warnings.
+4. Escalate only if needed: use `--query` (literal substring; repeat `--query` with `--match any|all` for multiple terms) and `--context-turns`, `--scope active-context` for compaction context, or `--scope full-branch` for a justified full history. Respect output limits and report truncation or warnings.
 
 Use `--source auto`, `--source omp`, or `--source pi`; auto refuses ambiguous UUIDs. `--sessions-root` overrides the root. OMP uses `OMP_SESSION_DIR`; Pi uses `PI_CODING_AGENT_SESSION_DIR`, then `PI_CODING_AGENT_DIR/sessions`.
 

@@ -112,7 +112,7 @@ def _transcript_header(
     summary_omitted: bool,
 ) -> str:
     lines = [
-        "# Pi Session Context",
+        "# Session Context",
         "",
         f"- Session: {snapshot.header.session_id}",
         f"- Scope: {projection.scope}",
@@ -196,7 +196,7 @@ def render_branch_list(
     _validate_max_chars(max_chars)
     header = "\n".join(
         (
-            "# Pi Session Branches",
+            "# Session Branches",
             "",
             f"- Session: {snapshot.header.session_id}",
             f"- Branches: {len(branches)}",
@@ -315,7 +315,7 @@ def render_metadata(
     _validate_max_chars(max_chars)
     header = "\n".join(
         (
-            "# Pi Session Metadata",
+            "# Session Metadata",
             "",
             f"- Session: {snapshot.header.session_id}",
             f"- Version: {snapshot.header.version}",

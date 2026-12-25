@@ -86,7 +86,7 @@ class MarkdownRenderingTests(unittest.TestCase):
         rendered = render_markdown(make_snapshot(warning=True), projection)
 
         expected = (
-            "# Pi Session Context\n\n"
+            "# Session Context\n\n"
             f"- Session: {SESSION_ID}\n"
             "- Scope: active-context\n"
             "- Selected turns: 1\n"
@@ -250,7 +250,7 @@ class MarkdownRenderingTests(unittest.TestCase):
 
         rendered = render_metadata(secret_snapshot, max_chars=500)
 
-        self.assertIn("# Pi Session Metadata", rendered.text)
+        self.assertIn("# Session Metadata", rendered.text)
         self.assertIn(f"- Session: {SESSION_ID}", rendered.text)
         self.assertIn("- Version: 3", rendered.text)
         self.assertIn("- Snapshot bytes: 321", rendered.text)

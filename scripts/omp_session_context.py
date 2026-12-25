@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only CLI facade for bounded Pi session context extraction."""
+"""Read-only CLI facade for bounded OMP and Pi session context extraction."""
 
 from __future__ import annotations
 
@@ -134,7 +134,7 @@ def _build_parser() -> argparse.ArgumentParser:
         prog="omp-session-context",
         description="Extract bounded user/assistant context from one local OMP or Pi session.",
     )
-    parser.add_argument("--session", required=True, help="canonical Pi session UUID")
+    parser.add_argument("--session", required=True, help="canonical OMP or Pi session UUID")
     parser.add_argument("--sessions-root", "--session-dir", dest="session_dir", help="session storage root")
     parser.add_argument("--source", choices=("auto", "omp", "pi"), default="auto")
     mode = parser.add_mutually_exclusive_group()
@@ -151,7 +151,12 @@ def _build_parser() -> argparse.ArgumentParser:
         type=_positive_integer,
         default=None,
     )
-    parser.add_argument("--query", action="append", default=[])
+    parser.add_argument(
+        "--query",
+        action="append",
+        default=[],
+        help="literal case-insensitive substring filter; repeat --query for multiple terms (combined via --match any|all)",
+    )
     parser.add_argument(
         "--match",
         dest="match_mode",

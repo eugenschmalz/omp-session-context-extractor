@@ -28,7 +28,7 @@ python3 scripts/omp_session_context.py --session UUID --list-branches
 python3 scripts/omp_session_context.py --session UUID --branch LEAF_ID --scope recent
 ```
 
-Replace UUID and LEAF_ID with the requested session and a listed terminal leaf. Run `python3 scripts/omp_session_context.py --help` for all options. `--scope active-context` includes the latest compaction summary and retained messages; `--scope full-branch` retrieves the selected branch. `--query` narrows a transcript. Output is bounded; heed warnings and truncation markers. `--output` creates a new file without overwriting an existing file.
+Replace UUID and LEAF_ID with the requested session and a listed terminal leaf. Run `python3 scripts/omp_session_context.py --help` for all options. `--scope active-context` includes the latest compaction summary and retained messages; `--scope full-branch` retrieves the selected branch. `--query` matches a literal case-insensitive substring; repeat `--query` with `--match any|all` for multiple terms. Output is bounded; heed warnings and truncation markers. `--output` creates a new file without overwriting an existing file.
 
 ## Sources & CLI modes
 

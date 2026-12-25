@@ -76,7 +76,7 @@ class CliTests(unittest.TestCase):
 
         self.assertEqual(status, 0)
         self.assertEqual(stderr, "")
-        self.assertIn("# Pi Session Context", stdout)
+        self.assertIn("# Session Context", stdout)
         self.assertIn("second request needle", stdout)
         self.assertIn("second answer", stdout)
         self.assertNotIn("SECRET_ONE", stdout)
@@ -136,7 +136,7 @@ class CliTests(unittest.TestCase):
 
         self.assertEqual(status, 0)
         self.assertEqual(stderr, "")
-        self.assertIn("# Pi Session Metadata", stdout)
+        self.assertIn("# Session Metadata", stdout)
         self.assertIn("- Entries: 4", stdout)
         self.assertNotIn("request", stdout)
         self.assertNotIn("answer", stdout)
