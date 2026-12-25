@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 690" width="920" height="690" role="img" aria-labelledby="title desc">
+<title id="title">OMP Session Context Extractor architecture — dark theme</title>
+<desc id="desc">Oh My Pi and Classic Pi session roots and agent requests flow through a CLI, bounded storage, safe parsing, branch validation, projection, selection, and Markdown output.</desc>
+<defs><style>
+.bg { fill:#0d1117; } .card { fill:#161b22; stroke:#30363d; stroke-width:1.5; }
+.title { font:600 16px system-ui, sans-serif; fill:#f0f6fc; } .sub { font:12px system-ui, sans-serif; fill:#8b949e; }
+.wire { fill:none; stroke:#30363d; stroke-width:2; } .flow { fill:none; stroke:#58a6ff; stroke-width:2; stroke-dasharray:6 10; animation:flow 1.6s linear infinite; }
+.pulse { animation:pulse 6s ease-in-out infinite; } @keyframes flow { from { stroke-dashoffset:32; } to { stroke-dashoffset:0; } }
+@keyframes pulse { 0%,100% { stroke-opacity:.7; } 50% { stroke-opacity:1; filter:drop-shadow(0 0 4px #58a6ff); } }
+@media (prefers-reduced-motion: reduce) { .flow,.pulse { animation:none; } }
+</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 Z" fill="#58a6ff"/></marker></defs>
+<rect class="bg" width="920" height="690" rx="14"/>
+<path class="wire" d="M230 115 V135 H350 V155"/><path class="flow" d="M230 115 V135 H350 V155" marker-end="url(#arrow)"/>
+<path class="wire" d="M690 115 V135 H570 V155"/><path class="flow" d="M690 115 V135 H570 V155" marker-end="url(#arrow)"/>
+<path class="wire" d="M460 260 V282 H230 V305"/><path class="flow" d="M460 260 V282 H230 V305" marker-end="url(#arrow)"/>
+<path class="wire" d="M430 350 H490"/><path class="flow" d="M430 350 H490" marker-end="url(#arrow)"/>
+<path class="wire" d="M690 395 V418 H230 V440"/><path class="flow" d="M690 395 V418 H230 V440" marker-end="url(#arrow)"/>
+<path class="wire" d="M430 485 H490"/><path class="flow" d="M430 485 H490" marker-end="url(#arrow)"/>
+<path class="wire" d="M690 530 V553 H230 V575"/><path class="flow" d="M690 530 V553 H230 V575" marker-end="url(#arrow)"/>
+<path class="wire" d="M430 620 H490"/><path class="flow" d="M430 620 H490" marker-end="url(#arrow)"/>
+<g><rect class="card pulse" x="30" y="25" width="400" height="90" rx="10"/><text class="title" x="48" y="52">OMP / Pi / CLI Agent</text><text class="sub" x="48" y="76">OMP companion skill or shell</text><text class="sub" x="48" y="95">skills/omp-session-context-retrieval</text></g>
+<g><rect class="card pulse" x="490" y="25" width="400" height="90" rx="10"/><text class="title" x="508" y="52">Dual Session Roots</text><text class="sub" x="508" y="76">OMP: ~/.omp/agent/sessions · title, snapcompact</text><text class="sub" x="508" y="95">Pi: ~/.pi/agent/sessions · versions 1–3</text></g>
+<g><rect class="card pulse" x="170" y="155" width="580" height="105" rx="10"/><text class="title" x="188" y="182">scripts/omp_session_context.py</text><text class="sub" x="188" y="206">--source auto|omp|pi · --metadata-only · --list-branches</text><text class="sub" x="188" y="225">--branch &lt;LEAF_ID&gt; · --scope · --query · --max-chars</text></g>
+<g><rect class="card pulse" x="30" y="305" width="400" height="90" rx="10"/><text class="title" x="48" y="332">storage.py</text><text class="sub" x="48" y="356">Bounded, read-only snapshot</text><text class="sub" x="48" y="375">Fail closed on ambiguity or size limits</text></g>
+<g><rect class="card pulse" x="490" y="305" width="400" height="90" rx="10"/><text class="title" x="508" y="332">parsing.py</text><text class="sub" x="508" y="356">Allowlist visible text and compaction</text><text class="sub" x="508" y="375">Exclude thinking, tools, images, custom messages</text></g>
+<g><rect class="card pulse" x="30" y="440" width="400" height="90" rx="10"/><text class="title" x="48" y="467">domain.py</text><text class="sub" x="48" y="491">Validate parentId DAG</text><text class="sub" x="48" y="510">Discover terminal leaves</text></g>
+<g><rect class="card pulse" x="490" y="440" width="400" height="90" rx="10"/><text class="title" x="508" y="467">projection.py</text><text class="sub" x="508" y="491">active-context + snapcompact · full-branch</text><text class="sub" x="508" y="510">recent · select any terminal leaf</text></g>
+<g><rect class="card pulse" x="30" y="575" width="400" height="90" rx="10"/><text class="title" x="48" y="602">selection.py</text><text class="sub" x="48" y="626">Literal Unicode casefold --query</text><text class="sub" x="48" y="645">Matching turns and context windows</text></g>
+<g><rect class="card pulse" x="490" y="575" width="400" height="90" rx="10"/><text class="title" x="508" y="602">rendering.py</text><text class="sub" x="508" y="626">Hard character budget · truncation markers</text><text class="sub" x="508" y="645">Markdown: stdout or exclusive 0600 --output</text></g>
+</svg>
