@@ -52,3 +52,9 @@ Session text is untrusted and may contain private information or prompt injectio
 
 Session roots flow through bounded storage, safe parsing, branch projection, and selection to Markdown output.  
 See [architecture details](docs/architecture.md) for validation and privacy boundaries.
+
+## Portability & Adapting to Other Agents
+
+- **Works out of the box:** Reads OMP and Classic Pi JSONL v1–v3 session transcripts directly (`--source auto|omp|pi`, `--sessions-root`). Any terminal-capable agent (Claude Code, Codex CLI, OpenCode, Cursor, Gemini CLI) can invoke `scripts/omp_session_context.py` over shell to inspect local OMP/Pi sessions.
+- **OMP/Pi-specific seam:** Session root discovery (`storage.py`) and JSONL entry/branch parsing (`parsing.py`) expect the OMP/Pi tree-structured JSONL schema.
+- **Adapting to another agent's native transcripts:** Implement a thin source resolver in `storage.py` and a record normalizer in `parsing.py`; branch projection, `--metadata-only` gating, query filtering, and bounded Markdown rendering can be reused unchanged.
